@@ -1,7 +1,7 @@
 {
   "documentType": "lilum-firmware-catalogue",
   "formatVersion": 1,
-  "catalogRevision": 24,
+  "catalogRevision": 25,
   "sharedDocuments": {
     "elementRegistry": {
       "path": "element-registery.json",
@@ -637,7 +637,11 @@
         },
         {
           "firmwareVersion": "1.1.0",
-          "status": "available",
+          "status": "withdrawn",
+          "withdrawal": {
+            "reason": "Hardware revision 2 cannot start on battery power. Fixed in 1.1.1.",
+            "date": "2026-12-02"
+          },
           "releaseDate": "2026-12-02",
           "schemaVersion": 2,
           "definitionRevision": 5,
