@@ -1,7 +1,7 @@
 {
   "documentType": "lilum-firmware-catalogue",
   "formatVersion": 1,
-  "catalogRevision": 22,
+  "catalogRevision": 23,
   "sharedDocuments": {
     "elementRegistry": {
       "path": "element-registery.json",
@@ -303,7 +303,11 @@
         },
         {
           "firmwareVersion": "1.1.0",
-          "status": "available",
+          "status": "withdrawn",
+          "withdrawal": {
+            "reason": "Hardware revision 2 cannot start on battery power and its 30-pixel LED layout shifts the charge status and animation by one pixel on the 29-pixel board. Fixed in 1.1.1.",
+            "date": "2026-12-02"
+          },
           "releaseDate": "2026-12-02",
           "schemaVersion": 2,
           "definitionRevision": 6,
