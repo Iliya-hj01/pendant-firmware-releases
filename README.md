@@ -28,7 +28,9 @@ every mapped ID exists in that firmware document's animation list. Adding a
 future schema version requires updating and testing the release generator and
 validator before using it for a firmware release.
 
-Firmware images are GitHub release assets, tag `<element>-v<version>` (for example `mandalum-v1.0.0`), asset `lilum-<element>-firmware-v<version>.bin`. Verify the SHA-256 and size from the catalogue before use.
+Firmware images are GitHub release assets, tag `<element>-v<version>` (for example `mandalum-v1.0.0`). Since 1.1.0 a release has one asset per hardware revision, `lilum-<element>-hw<hardware>-firmware-v<version>.bin`; earlier releases use `lilum-<element>-firmware-v<version>.bin` for hardware revision 1. Select the artifact whose `hardwareRevisions` contains the connected element's hardware revision (reject a missing or ambiguous match), and use its recorded URL, SHA-256 and size; never infer the URL from the file name.
+
+In a document that covers several hardware revisions, `compatibility.reportedCapabilities` holds the capability bits every covered revision reports. Hardware-specific bits, such as battery voltage (bit 2, BLE protocol 1.1), come from the connected element's Device Information.
 
 The legacy `manifest.json` (nama-pendant) and its `v1.0.0` to `v1.3.1` releases are kept for older app builds and are no longer updated.
 
@@ -155,24 +157,24 @@ Keep negative fixtures in `tests`, never in the production index.
 Run `release_firmware.ps1` from the firmware repository (`Mandalum-nRF54-PCB`) with a clean, committed source tree. Do not edit this repository by hand during a release.
 
 ```powershell
-# 1. Build, sign and check everything; publishes nothing. Test .pio\release\<asset>.bin on hardware.
+# 1. Build, sign and check every hardware revision; publishes nothing. Test each .pio\release\<element>\<asset>.bin on its hardware revision.
 .\release_firmware.ps1 -Element mandalum -Version 1.1.0 -Notes "What changed" -ApprovedBy "Name" -DryRun
 
-# 2. Rebuild, require the tested SHA-256, then upload and publish.
-.\release_firmware.ps1 -Element mandalum -Version 1.1.0 -Notes "What changed" -ApprovedBy "Name" -ConfirmSha256 <sha256 from step 1>
+# 2. Rebuild, require each tested SHA-256 (one prefix per image, hardware-revision order), then upload and publish.
+.\release_firmware.ps1 -Element mandalum -Version 1.1.0 -Notes "What changed" -ApprovedBy "Name" -ConfirmSha256 <hw1 sha256>,<hw2 sha256>
 
 # Spirilum has an independent version history and may use the same version number.
-.\release_firmware.ps1 -Element spirilum -Version 1.0.0 -Notes "First Spirilum release" -ApprovedBy "Name" -DryRun
+.\release_firmware.ps1 -Element spirilum -Version 1.1.0 -Notes "What changed" -ApprovedBy "Name" -DryRun
 ```
 
 The release date is the day the script runs. The script stops at the first failed check:
 
 1. Preflight: clean sources, release repository equal to `origin/main`, version new and higher than every published version of the selected product (versions may match across products), tag not taken, `gh` signed in.
-2. Clean build, host tests, firmware tables export.
-3. Sign, verify, and check the signing key against the bootloader and earlier releases.
-4. Assemble the version document and catalogue in a staged copy, then check: BLE contract matches the firmware, published history is unchanged, a definition revision never changes content, full validation.
-5. Owner approval of the exact image SHA-256.
-6. Upload the release asset and compare the downloaded copy.
+2. Clean build of every hardware revision, host tests, firmware tables export per hardware revision.
+3. Sign each image with its hardware revision's target metadata, verify, and check the signing key against each bootloader and earlier releases.
+4. Assemble one version document (one artifact per hardware revision) and the catalogue in a staged copy, then check: BLE contract matches the firmware, published history is unchanged, a definition revision never changes content, full validation.
+5. Owner approval of each exact image SHA-256.
+6. Upload the release assets and compare the downloaded copies.
 7. Publish the version document and shared documents, and verify the live files.
 8. Publish the catalogue last, then verify every live URL, checksum, size and signature.
 

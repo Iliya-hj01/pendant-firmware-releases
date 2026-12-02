@@ -1,7 +1,7 @@
 {
   "documentType": "lilum-element-registry",
   "formatVersion": 1,
-  "documentRevision": 1,
+  "documentRevision": 2,
   "elements": [
     {
       "productCode": 1,
@@ -14,6 +14,11 @@
           "revision": 1,
           "status": "active",
           "description": "Mandalum custom PCB, nRF54L15: 28 animation LEDs, 2 charge-indicator LEDs, power button and mode button."
+        },
+        {
+          "revision": 2,
+          "status": "active",
+          "description": "Mandalum custom PCB revision 2, nRF54L15: 28 animation LEDs, 2 charge-indicator LEDs, power button and mode button; adds BQ25616 charge-enable control on P1.14 and battery-voltage sensing on P1.13."
         }
       ]
     },
@@ -28,6 +33,11 @@
           "revision": 1,
           "status": "active",
           "description": "Spirilum custom PCB, nRF54L15: 44 animation LEDs, 1 charge-indicator LED, power button and mode button."
+        },
+        {
+          "revision": 2,
+          "status": "active",
+          "description": "Spirilum custom PCB revision 2, nRF54L15: 44 animation LEDs, 1 charge-indicator LED, power button and mode button; adds BQ25616 charge-enable control on P1.14 and battery-voltage sensing on P1.13."
         }
       ]
     }
