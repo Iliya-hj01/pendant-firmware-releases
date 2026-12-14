@@ -1,7 +1,7 @@
 {
   "documentType": "lilum-firmware-catalogue",
   "formatVersion": 1,
-  "catalogRevision": 43,
+  "catalogRevision": 44,
   "sharedDocuments": {
     "elementRegistry": {
       "path": "element-registery.json",
@@ -1356,6 +1356,42 @@
               "url": "https://github.com/Iliya-hj01/pendant-firmware-releases/releases/download/spirilum-v1.2.7/lilum-spirilum-hw2-firmware-v1.2.7.bin",
               "sizeBytes": 242781,
               "sha256": "16fb25783fceac879f79e2f283c56126d3fa79795e13dcaa6cff8cd714022268"
+            }
+          ]
+        },
+        {
+          "firmwareVersion": "1.2.8",
+          "status": "available",
+          "releaseDate": "2026-12-14",
+          "schemaVersion": 2,
+          "definitionRevision": 7,
+          "hardwareRevisions": [1, 2],
+          "bleProtocol": {
+            "major": 1,
+            "minor": 1
+          },
+          "document": {
+            "path": "firmwares/spirilum/lilum-spirilum-firmware-v1.2.8.json",
+            "url": "https://raw.githubusercontent.com/Iliya-hj01/pendant-firmware-releases/main/firmwares/spirilum/lilum-spirilum-firmware-v1.2.8.json",
+            "sizeBytes": 61784,
+            "sha256": "4eaa0162e6c1b5ab597b79e36940e0f4560edc0de99614e80d5a7ee4c2f395f0"
+          },
+          "artifacts": [
+            {
+              "id": "spirilumHardwareRevision1Application",
+              "hardwareRevisions": [1],
+              "format": "mcuboot-signed-bin",
+              "url": "https://github.com/Iliya-hj01/pendant-firmware-releases/releases/download/spirilum-v1.2.8/lilum-spirilum-hw1-firmware-v1.2.8.bin",
+              "sizeBytes": 240573,
+              "sha256": "02199166222e4e2b2f29d8ef92cc71c71d0d4c1077e34fc4994494826e9eec2c"
+            },
+            {
+              "id": "spirilumHardwareRevision2Application",
+              "hardwareRevisions": [2],
+              "format": "mcuboot-signed-bin",
+              "url": "https://github.com/Iliya-hj01/pendant-firmware-releases/releases/download/spirilum-v1.2.8/lilum-spirilum-hw2-firmware-v1.2.8.bin",
+              "sizeBytes": 243061,
+              "sha256": "9d01ca09be5d83c90c5eeb88d55ead7014349d09adb0512dcd7172ef70484cb6"
             }
           ]
         }
