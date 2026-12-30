@@ -1,7 +1,7 @@
 {
   "documentType": "lilum-firmware-catalogue",
   "formatVersion": 1,
-  "catalogRevision": 44,
+  "catalogRevision": 45,
   "sharedDocuments": {
     "elementRegistry": {
       "path": "element-registery.json",
@@ -12,8 +12,8 @@
     "bleContract": {
       "path": "lilum-BLE-contract.json",
       "url": "https://raw.githubusercontent.com/Iliya-hj01/pendant-firmware-releases/main/lilum-BLE-contract.json",
-      "sizeBytes": 48574,
-      "sha256": "f9cee1d771b9f5ad37fae92af632c6b1962b2047ead70bb34e773bae5193abdc"
+      "sizeBytes": 76040,
+      "sha256": "647faedb0d18ec7b01c16e1681db4c20d4945f147df83d6b04eb14b03d007522"
     }
   },
   "elements": [
