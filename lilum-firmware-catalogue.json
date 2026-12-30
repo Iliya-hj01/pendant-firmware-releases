@@ -1,7 +1,7 @@
 {
   "documentType": "lilum-firmware-catalogue",
   "formatVersion": 1,
-  "catalogRevision": 45,
+  "catalogRevision": 46,
   "sharedDocuments": {
     "elementRegistry": {
       "path": "element-registery.json",
@@ -698,6 +698,42 @@
               "url": "https://github.com/Iliya-hj01/pendant-firmware-releases/releases/download/mandalum-v1.2.8/lilum-mandalum-hw2-firmware-v1.2.8.bin",
               "sizeBytes": 244009,
               "sha256": "fe40b607955733082bceb017bd4b49ced9d9a7138c844b370dff0a8f0bf82015"
+            }
+          ]
+        },
+        {
+          "firmwareVersion": "2.0.0",
+          "status": "available",
+          "releaseDate": "2026-12-30",
+          "schemaVersion": 2,
+          "definitionRevision": 9,
+          "hardwareRevisions": [1, 2],
+          "bleProtocol": {
+            "major": 1,
+            "minor": 2
+          },
+          "document": {
+            "path": "firmwares/mandalum/lilum-mandalum-firmware-v2.0.0.json",
+            "url": "https://raw.githubusercontent.com/Iliya-hj01/pendant-firmware-releases/main/firmwares/mandalum/lilum-mandalum-firmware-v2.0.0.json",
+            "sizeBytes": 79511,
+            "sha256": "461e8136bdc5914d509e257204ba029171952a87c3b88b4008cd61c4d6661c09"
+          },
+          "artifacts": [
+            {
+              "id": "mandalumHardwareRevision1Application",
+              "hardwareRevisions": [1],
+              "format": "mcuboot-signed-bin",
+              "url": "https://github.com/Iliya-hj01/pendant-firmware-releases/releases/download/mandalum-v2.0.0/lilum-mandalum-hw1-firmware-v2.0.0.bin",
+              "sizeBytes": 243429,
+              "sha256": "0589fc0f7cc2ebf7a9160a9cf75a50d0505b5947b05be7da6407a264f0bd381b"
+            },
+            {
+              "id": "mandalumHardwareRevision2Application",
+              "hardwareRevisions": [2],
+              "format": "mcuboot-signed-bin",
+              "url": "https://github.com/Iliya-hj01/pendant-firmware-releases/releases/download/mandalum-v2.0.0/lilum-mandalum-hw2-firmware-v2.0.0.bin",
+              "sizeBytes": 245917,
+              "sha256": "b345c55556065bfa0baee6fa75e803f5a9b9156476fec7516c06f004885f65ec"
             }
           ]
         }
